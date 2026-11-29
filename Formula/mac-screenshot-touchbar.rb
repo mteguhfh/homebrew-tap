@@ -1,17 +1,19 @@
 class MacScreenshotTouchbar < Formula
   desc "Send screenshots to a custom folder and add a Touch Bar camera button"
   homepage "https://github.com/mteguhfh/mac-screenshot-touchbar"
-  url "https://github.com/mteguhfh/mac-screenshot-touchbar/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "61df0d7ee38bef1cd0e8de7e33bb97647481e8f83570c00bade08a1e56c7f9b3"
+  url "https://github.com/mteguhfh/mac-screenshot-touchbar/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "98c790c446e161323a01eaa1a824bade47438bcb15073f0531b8c077450053ed"
   license "MIT"
 
   depends_on :macos
 
   def install
-    libexec.install "install.sh", "uninstall.sh", "screenshot-clipboard.sh", Dir["bin/*"]
+    libexec.install "install.sh", "uninstall.sh", "screenshot-clipboard.sh",
+                  "screenshot-clipboard-watch.swift", Dir["bin/*"]
     chmod 0755, libexec/"install.sh"
     chmod 0755, libexec/"uninstall.sh"
     chmod 0755, libexec/"screenshot-clipboard.sh"
+    chmod 0644, libexec/"screenshot-clipboard-watch.swift"
     chmod 0755, libexec/"mac-screenshot-touchbar"
 
     (bin/"mac-screenshot-touchbar").write <<~EOS
