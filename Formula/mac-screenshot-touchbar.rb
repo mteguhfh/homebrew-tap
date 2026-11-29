@@ -1,8 +1,8 @@
 class MacScreenshotTouchbar < Formula
   desc "Send screenshots to a custom folder and add a Touch Bar camera button"
   homepage "https://github.com/mteguhfh/mac-screenshot-touchbar"
-  url "https://github.com/mteguhfh/mac-screenshot-touchbar/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "aab2e792b6eac64d980f4e9da9407466eebe1ea4c25e60615c1ac1bb007a6674"
+  url "https://github.com/mteguhfh/mac-screenshot-touchbar/archive/refs/tags/v0.2.1.tar.gz"
+  sha256 "61df0d7ee38bef1cd0e8de7e33bb97647481e8f83570c00bade08a1e56c7f9b3"
   license "MIT"
 
   depends_on :macos
