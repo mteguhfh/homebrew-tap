@@ -1,8 +1,8 @@
 class MacScreenshotTouchbar < Formula
   desc "Send screenshots to a custom folder and add a Touch Bar camera button"
   homepage "https://github.com/mteguhfh/mac-screenshot-touchbar"
-  url "https://github.com/mteguhfh/mac-screenshot-touchbar/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "98c790c446e161323a01eaa1a824bade47438bcb15073f0531b8c077450053ed"
+  url "https://github.com/mteguhfh/mac-screenshot-touchbar/archive/refs/tags/v0.3.1.tar.gz"
+  sha256 "caae67b31e3d52d9ac21f5c6a802c27a7c7a25fe3d791732466e185f117cde68"
   license "MIT"
 
   depends_on :macos
@@ -34,11 +34,17 @@ class MacScreenshotTouchbar < Formula
       Check the state, or undo everything:
         mac-screenshot-touchbar check
         mac-screenshot-touchbar uninstall
+
+      Camera button missing even though check says installed? The Touch Bar has
+      not re-read the setting. Restart it without changing anything:
+        mac-screenshot-touchbar reload
     EOS
   end
 
   test do
     assert_match "screenshot folder", shell_output("#{bin}/mac-screenshot-touchbar check")
     assert_match "--clipboard", shell_output("#{bin}/mac-screenshot-touchbar help")
+    assert_match "reload", shell_output("#{bin}/mac-screenshot-touchbar help")
+    assert_match "uninstall", shell_output("#{bin}/mac-screenshot-touchbar help")
   end
 end
