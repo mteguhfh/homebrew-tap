@@ -42,5 +42,7 @@ jobs:
 
       - name: brew install and test
         run: |
-          brew install --build-from-source ./Formula/mac-screenshot-touchbar.rb
+          # The repository is checked out as the current tap, so refer to the
+          # formula by name. A path argument is parsed as a tap name instead.
+          brew install --build-from-source mac-screenshot-touchbar
           brew test mac-screenshot-touchbar
